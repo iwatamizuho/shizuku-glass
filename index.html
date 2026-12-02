@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>硝子工房 しずく</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  everyday shop, quiet and clear, lots of air
+   IDEA   a sunny windowsill where finished glass pieces sit drying in the light
+   PICTURE window scene: cups, vase, bottles, marbles, a wind chime, throwing coloured light on the sill
+   COLOUR white ground, deep sea teal leads, pale glass aqua support, rose accent for prices/actions
+   TYPE   Zen Old Mincho (titles) + Zen Kaku Gothic New (text)
+   LAYOUT title across the top, scene full width beneath; products grid, teal band for the studio, two-column workshop/access; phone stacks */
+:root{color-scheme:light;
+--bg:light-dark(#ffffff,#0b1820);
+--ink:light-dark(#10262f,#e4f1f4);
+--sub:light-dark(#4a6470,#9fbac4);
+--sea:light-dark(#0e5f74,#5cc0d8);
+--deep:light-dark(#0d4a5b,#0f3442);
+--aqua:light-dark(#e2f4f7,#13303b);
+--line:light-dark(#cfe3e8,#24434f);
+--rose:light-dark(#c8346a,#f07aa4);
+--sky1:light-dark(#cfeaf3,#0e2433);--sky2:light-dark(#fbf6e9,#1c3a4a);
+--sill:light-dark(#f4f8f9,#1a2e38);--sill2:light-dark(#dbe7ea,#122129);--frame:light-dark(#ffffff,#2a4552)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;line-height:1.2;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:.6em}
+h3{font-size:20px}
+p{margin:0 0 1em;max-width:36em}
+a{color:var(--sea)}
+img,svg{max-width:100%}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+/* nav */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:10px max(5vw,16px);max-width:1240px;margin:auto}
+.logo{font-family:"Zen Old Mincho",serif;font-size:20px;font-weight:700;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px;margin-right:auto}
+.logo svg{width:22px;height:28px}
+.nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
+.nav ul a{color:var(--ink);text-decoration:none;font-size:15px;padding:6px 0;display:inline-block}
+.nav ul a:hover{color:var(--sea)}
+/* hero */
+.hero{padding-top:clamp(28px,4vw,56px);padding-bottom:0}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:24px}
+.hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.12}
+.hero-top p{color:var(--sub);margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;font:inherit;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;border:1.5px solid var(--sea);background:var(--sea);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--sea)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.scene{position:relative;height:clamp(300px,42vw,500px);margin-inline:calc(-1*max(5vw,16px))}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.chime{transform-origin:600px 40px;animation:sway 5s ease-in-out infinite}
+.glint{animation:glint 6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+@keyframes glint{0%,100%{opacity:.55}50%{opacity:.95}}
+@media (prefers-reduced-motion:reduce){.chime,.glint{animation:none}html{scroll-behavior:auto}}
+/* products */
+.head-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:24px}
+.head-row h2{margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.item{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.item .pic{background:#fff;aspect-ratio:4/3;display:grid;place-items:center}
+.item .pic svg{width:58%;height:88%}
+.item .pic img{width:100%;height:100%;object-fit:cover;object-position:28% 50%;display:block}
+.item .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.item h3{font-size:18px}
+.item .note{color:var(--sub);font-size:14px;margin:0;flex:1}
+.item .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.price{color:var(--rose);font-weight:700;white-space:nowrap;font-size:17px}
+.fav{min-width:44px;min-height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--sub);cursor:pointer;display:grid;place-items:center}
+.fav[aria-pressed=true]{color:var(--rose);border-color:var(--rose)}
+.fav svg{width:20px;height:20px}
+.empty{color:var(--sub)}
+.sample{font-size:13px;color:var(--sub);margin-top:18px}
+/* studio band */
+.studio{background:#fff;color:var(--ink);border-top:1px solid var(--line)}
+.studio a{color:var(--sea)}
+.studio-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:center}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:center;padding:14px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.steps svg{width:56px;height:56px}
+.steps b{display:block;font-size:17px}
+.steps span{font-size:15px;color:var(--sub)}
+/* workshop & care */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 56px}
+.panel{border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,32px);background:var(--bg)}
+.sched{width:100%;border-collapse:collapse;margin:12px 0 16px}
+.sched th,.sched td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line);font-size:15px}
+.sched th{font-weight:500;color:var(--sub);font-size:14px}
+.sched td.n{text-align:right;white-space:nowrap}
+.care{margin:0;padding-left:1.2em}
+.care li{margin-bottom:.6em}
+/* access & contact */
+.aqua{background:#fff;border-top:1px solid var(--line)}
+.info dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:0 0 16px}
+.info dt{color:var(--sub);white-space:nowrap}
+.info dd{margin:0}
+form{display:grid;gap:14px}
+label{font-size:15px;font-weight:500;display:block;margin-bottom:4px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+textarea{min-height:120px;resize:vertical}
+.msg{font-size:15px;color:var(--sea);min-height:1.5em;margin:0}
+footer{background:var(--ink);color:var(--bg);padding:32px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;font-size:14px}
+footer a{color:inherit}
+@media(max-width:900px){.hero-top,.studio-grid,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.nav ul{gap:2px 14px}.nav ul a{font-size:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.item .body{padding:10px 12px 12px}.item h3{font-size:16px}.item .note{font-size:13px}.scene{height:280px}}
+@media(max-width:380px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav" aria-label="メインメニュー">
+    <a class="logo" href="#top"><svg viewBox="0 0 22 28" aria-hidden="true"><path d="M11 1C11 1 2 13 2 18a9 9 0 0 0 18 0C20 13 11 1 11 1z" fill="var(--sea)" opacity=".85"/><path d="M7 17a4 4 0 0 0 3 5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>硝子工房 しずく</a>
+    <ul>
+      <li><a href="#items">作品</a></li>
+      <li><a href="#studio">工房</a></li>
+      <li><a href="#workshop">体験</a></li>
+      <li><a href="#access">アクセス</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <h1>光をすくう、<br>ちいさなガラス。</h1>
+      <div>
+        <p>海辺の町の小さな工房で、ひとつずつ吹いて作るグラス、一輪挿し、箸置き。窓辺に置くと、テーブルにやわらかな色の影が落ちます。</p>
+        <div class="cta"><a class="btn" href="#items">作品を見る</a><a class="btn ghost" href="#workshop">吹きガラス体験</a></div>
+      </div>
+    </div>
+    <div class="scene" id="scene" role="img" aria-label="窓辺に並んだガラスのコップ、花瓶、瓶、ビー玉、風鈴が、窓枠に色の影を落としている絵"></div>
+  </div>
+</section>
+
+<section class="band" id="items">
+  <div class="wrap">
+    <div class="head-row">
+      <h2>作品</h2>
+      <div class="filters" id="filters" role="group" aria-label="種類で絞り込む"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="sample">掲載の作品・価格・住所などはすべて見本です。ハートを押すと、気になる作品をこのブラウザに覚えておけます。</p>
+  </div>
+</section>
+
+<section class="band studio" id="studio">
+  <div class="wrap studio-grid">
+    <div>
+      <h2>ひと吹きずつ、手のなかで。</h2>
+      <p>1200℃の炉から溶けたガラスを竿に巻き取り、息を吹き込んでふくらませます。型は使わないので、同じ形はふたつとありません。小さな気泡や揺らぎも、手作りならではの表情です。</p>
+      <p>原料には、地元で回収した瓶を砕いた再生ガラスも使っています。ほんのり青みがかった色は、そのなごりです。</p>
+    </div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="band" id="workshop">
+  <div class="wrap two">
+    <div class="panel">
+      <h2>吹きガラス体験</h2>
+      <p>職人がそばでお手伝いするので、はじめての方でも大丈夫です。作ったものは翌日以降、ゆっくり冷ましてからお渡し（または発送）します。</p>
+      <table class="sched">
+        <thead><tr><th>コース</th><th>時間</th><th style="text-align:right">料金</th></tr></thead>
+        <tbody id="courses"></tbody>
+      </table>
+      <p style="font-size:14px;color:var(--sub)">対象：小学4年生以上／各回定員4名／動きやすい綿の服でお越しください。</p>
+      <a class="btn" href="#access">予約・お問い合わせ</a>
+    </div>
+    <div class="panel">
+      <h2>お手入れのこと</h2>
+      <ol class="care">
+        <li>やわらかいスポンジと中性洗剤で洗ってください。</li>
+        <li>熱湯や電子レンジ、食洗機は使えません。急な温度差で割れることがあります。</li>
+        <li>洗ったら、ふきんで水気をふき取ると曇りにくくなります。</li>
+        <li>窓辺に飾るときは、収れん火災（光が集まって物が焦げること）を防ぐため、紙や布から離してください。</li>
+      </ol>
+      <p style="margin-top:1em">配送は全国一律 800円、1万円以上で送料無料。割れないよう一点ずつ緩衝材で包んでお届けします。</p>
+    </div>
+  </div>
+</section>
+
+<section class="band aqua" id="access">
+  <div class="wrap two">
+    <div class="info">
+      <h2>アクセス</h2>
+      <dl>
+        <dt>住所</dt><dd>〒000-0000 海辺町 港通り 2-14</dd>
+        <dt>営業</dt><dd>11:00〜17:00（火・水曜定休）</dd>
+        <dt>電話</dt><dd><a href="tel:0000000000">000-000-0000</a></dd>
+        <dt>メール</dt><dd>hello@shizuku-glass.example</dd>
+        <dt>交通</dt><dd>海辺駅から徒歩8分。駐車場2台あり。</dd>
+      </dl>
+      <p>工房の一角がショップです。制作中は炉の前をガラス越しに見学できます。</p>
+    </div>
+    <div class="panel">
+      <h2>お問い合わせ</h2>
+      <form id="form" novalidate>
+        <div><label for="f-name">お名前</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div><label for="f-mail">メールアドレス</label><input id="f-mail" name="mail" type="email" autocomplete="email" required></div>
+        <div><label for="f-kind">内容</label><select id="f-kind" name="kind"><option>作品について</option><option>体験の予約</option><option>オーダーメイド</option><option>その他</option></select></div>
+        <div><label for="f-body">メッセージ</label><textarea id="f-body" name="body"></textarea></div>
+        <button class="btn" type="submit" style="justify-self:start">送信する</button>
+        <p class="msg" id="msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>硝子工房 しずく ― 海辺町のちいさな吹きガラス工房</span>
+    <span><a href="#top">ページの先頭へ</a></span>
+  </div>
+</footer>
+
+<script>
+{
+/* ガラスの形（120×140 の箱、底は y=130） */
+const S={
+ cup:'<path d="M30 42 L36 126 Q60 134 84 126 L90 42 Z"/><ellipse cx="60" cy="42" rx="30" ry="6" class="rim"/>',
+ tumbler:'<path d="M34 54 Q30 92 38 126 Q60 134 82 126 Q90 92 86 54 Z"/><ellipse cx="60" cy="54" rx="26" ry="5" class="rim"/>',
+ vase:'<path d="M50 14 h20 v8 q-2 12 12 30 q22 32 6 74 q-28 8 -56 0 q-16 -42 6 -74 q14 -18 12 -30z"/><ellipse cx="60" cy="14" rx="10" ry="3" class="rim"/>',
+ bottle:'<path d="M53 8 h14 v24 q20 10 20 34 v58 q-27 8 -54 0 v-58 q0 -24 20 -34z"/><ellipse cx="60" cy="8" rx="7" ry="2.5" class="rim"/>',
+ marble:'<circle cx="40" cy="112" r="16"/><circle cx="76" cy="108" r="20"/><circle cx="58" cy="124" r="9"/>',
+ rest:'<path d="M18 112 q20 -20 52 -12 l22 -12 q-4 16 0 32 l-22 -12 q-32 8 -52 -12z"/><circle cx="34" cy="108" r="2.6" class="rim"/>',
+ weight:'<path d="M16 128 q0 -64 44 -64 q44 0 44 64 z"/><path d="M60 128 q-10 -30 4 -50 q8 20 -4 50" class="rim"/>',
+ chime:'<path d="M28 74 q0 -40 32 -40 q32 0 32 40 z"/><line x1="60" y1="10" x2="60" y2="34" class="str"/><line x1="60" y1="74" x2="60" y2="98" class="str"/><rect x="50" y="98" width="20" height="34" rx="2" class="paper"/>',
+ ear:'<line x1="40" y1="18" x2="40" y2="44" class="str"/><line x1="80" y1="18" x2="80" y2="44" class="str"/><path d="M40 44 q-18 30 0 50 q18 -20 0 -50z"/><path d="M80 44 q-18 30 0 50 q18 -20 0 -50z"/>'
+};
+const glare={cup:'M40 52 L44 118',tumbler:'M42 64 Q38 92 44 118',vase:'M42 62 q-10 26 -4 56',bottle:'M42 52 v62',marble:'M32 104 q2 -6 8 -8',rest:'M30 104 q16 -10 36 -6',weight:'M28 116 q2 -34 24 -42',chime:'M38 66 q2 -20 16 -26',ear:'M36 60 q-4 14 0 24'};
+let gid=0;
+const glass=(k,h,extra='')=>{const id='g'+(gid++);return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsla(${h},75%,78%,.55)"/><stop offset="1" stop-color="hsla(${h},70%,42%,.8)"/></linearGradient></defs>
+<g ${extra} fill="url(#${id})" stroke="hsla(${h},60%,35%,.55)" stroke-width="1.4">${S[k]}</g>
+<path d="${glare[k]}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".75"/>`};
+const style='<style>.rim{fill:rgba(255,255,255,.35)}.str{stroke:#8a9aa0;stroke-width:1.2}.paper{fill:#fff;stroke:#d9e3e6}</style>';
+
+/* 窓辺のシーン */
+const scene=()=>{
+ const items=[['bottle',190,205,1.5],['vase',330,170,1.75],['cup',505,215,1.3],['marble',640,260,1.05],['tumbler',760,215,1.35],['weight',905,250,1.1],['bottle',1010,195,1.55]];
+ const hues=[190,165,205,330,48,280,140];
+ const pools=items.map(([k,x,y,s],i)=>`<ellipse class="glint" cx="${x+60*s+70}" cy="408" rx="${46*s}" ry="13" fill="hsla(${hues[i]},85%,58%,.32)" transform="skewX(-28)" style="transform-box:fill-box"/>`).join('');
+ const objs=items.map(([k,x,y,s],i)=>`<g transform="translate(${x} ${y+ (130*(1.5-s))*0}) scale(${s})" >${glass(k,hues[i])}</g>`).join('');
+ document.getElementById('scene').innerHTML=`<svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${style}
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sea)" stop-opacity=".55"/><stop offset="1" stop-color="var(--sea)" stop-opacity=".9"/></linearGradient></defs>
+<rect width="1200" height="520" fill="url(#sky)"/>
+<circle cx="980" cy="110" r="46" fill="#fff" opacity=".7"/>
+<path d="M0 300 Q300 285 600 296 T1200 292 V420 H0Z" fill="url(#sea)"/>
+<path d="M0 298 Q300 284 600 294 T1200 290" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/>
+<path d="M120 290 l30 -40 l26 40z M140 290 l12 -18 l10 18z" fill="var(--deep)" opacity=".45"/>
+<g fill="var(--frame)"><rect x="0" y="0" width="1200" height="22"/><rect x="0" y="0" width="34" height="420"/><rect x="1166" y="0" width="34" height="420"/><rect x="583" y="0" width="34" height="400"/><rect x="0" y="196" width="1200" height="14"/></g>
+<rect x="0" y="396" width="1200" height="34" fill="var(--sill)"/><rect x="0" y="430" width="1200" height="90" fill="var(--sill2)"/>
+<rect x="0" y="396" width="1200" height="3" fill="#fff" opacity=".8"/>
+${pools}
+<g class="chime"><g transform="translate(540 30)">${glass('chime',200)}</g></g>
+${objs}
+</svg>`;
+};
+scene();
+
+/* 作品データ（見本） */
+const cats={all:'すべて',cup:'グラス',vase:'花器',small:'小物',acc:'アクセサリー'};
+const items=[
+ {n:'しずくグラス',k:'cup',c:'cup',h:195,p:3300,d:'口当たりのうすい定番。冷たいお茶に。'},
+ {n:'波紋タンブラー',k:'tumbler',c:'cup',h:165,p:3800,d:'底に水面のような揺らぎ。'},
+ {n:'夕凪グラス',k:'cup',c:'cup',h:30,p:3600,d:'飴色から透明へのグラデーション。'},
+ {n:'一輪挿し 青海',k:'vase',c:'vase',h:205,p:4400,img:'photos/vase.webp',alt:'水を入れた丸いガラスの一輪挿しにユーカリの枝が挿してあり、ガラスの小鳥や器と一緒に大理石の台に置かれている写真',d:'細い口で、野の花一輪がまっすぐ立ちます。'},
+ {n:'小瓶 ふたつ星',k:'bottle',c:'vase',h:140,p:2800,d:'ドライフラワーや香りの小枝に。'},
+ {n:'ビー玉 三つ組',k:'marble',c:'small',h:330,p:1500,d:'窓辺で光をあつめる、色ちがいの三粒。'},
+ {n:'さかなの箸置き',k:'rest',c:'small',h:190,p:1200,d:'食卓を泳ぐ、ころんとした魚。'},
+ {n:'ペーパーウェイト 泡',k:'weight',c:'small',h:280,p:5200,d:'中に閉じこめた細かな泡が光ります。'},
+ {n:'風鈴 そよ',k:'chime',c:'small',h:200,p:4800,d:'澄んだ音。短冊は和紙です。'},
+ {n:'しずくピアス',k:'ear',c:'acc',h:175,p:3200,d:'耳もとで揺れる小さな雫。金具はチタン。'},
+ {n:'しずくイヤリング',k:'ear',c:'acc',h:330,p:3200,d:'ノンホール用。軽くて痛くなりにくい。'},
+ {n:'藍の一輪挿し',k:'vase',c:'vase',h:225,p:4600,d:'深い藍色。白い花がよく映えます。'}
+];
+const yen=v=>'¥'+v.toLocaleString('ja-JP');
+let favs=[];try{favs=JSON.parse(localStorage.getItem('shizuku-favs')||'[]')}catch(e){}
+let cur='all';
+const heart='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8.3 3.3 5 6.6 5c2 0 3.4 1.1 4.4 2.6C12 6.1 13.4 5 15.4 5 18.7 5 21 8.3 19.5 11.7 17.5 16.4 12 21 12 21z" fill="currentColor"/></svg>';
+const fEl=document.getElementById('filters'),gEl=document.getElementById('grid');
+const render=()=>{
+ fEl.innerHTML=Object.entries(cats).map(([k,v])=>`<button type="button" data-c="${k}" aria-pressed="${k===cur}">${v}</button>`).join('');
+ const list=items.map((it,i)=>({...it,i})).filter(it=>cur==='all'||it.c===cur);
+ gEl.innerHTML=list.length?list.map(it=>`<article class="item"><div class="pic">${it.img?`<img src="${it.img}" alt="${it.alt}" loading="lazy">`:`<svg viewBox="0 0 120 140" aria-hidden="true">${style}${glass(it.k,it.h)}</svg>`}</div>
+<div class="body"><h3>${it.n}</h3><p class="note">${it.d}</p><div class="row"><span class="price">${yen(it.p)}<small style="font-weight:400;color:var(--sub);font-size:12px">（税込）</small></span>
+<button type="button" class="fav" data-i="${it.i}" aria-pressed="${favs.includes(it.i)}" aria-label="${it.n}をお気に入りにする">${heart}</button></div></div></article>`).join(''):'<p class="empty">この種類の作品は、いま準備中です。</p>';
+};
+render();
+fEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;render()});
+gEl.addEventListener('click',e=>{const b=e.target.closest('.fav');if(!b)return;const i=+b.dataset.i;favs=favs.includes(i)?favs.filter(x=>x!==i):[...favs,i];b.setAttribute('aria-pressed',favs.includes(i));try{localStorage.setItem('shizuku-favs',JSON.stringify(favs))}catch(err){}});
+
+/* 制作工程 */
+const steps=[['巻き取る','炉から溶けたガラスを竿に巻き取ります。',30,'marble'],['吹く','息を吹き込み、くるくる回してふくらませます。',195,'bottle'],['形づくる','濡れた木の道具で口や底を整えます。',165,'vase'],['冷ます','徐冷炉でひと晩かけて、ゆっくり冷まします。',205,'cup']];
+document.getElementById('steps').innerHTML=steps.map(([t,d,h,k])=>`<li><svg viewBox="0 0 120 140" aria-hidden="true">${style}${glass(k,h)}</svg><div><b>${t}</b><span>${d}</span></div></li>`).join('');
+
+/* 体験コース */
+const courses=[['グラスをつくる','約20分','¥4,400'],['一輪挿しをつくる','約25分','¥4,950'],['親子ペア（グラス2つ）','約40分','¥8,250']];
+document.getElementById('courses').innerHTML=courses.map(r=>`<tr><td>${r[0]}</td><td style="white-space:nowrap">${r[1]}</td><td class="n">${r[2]}</td></tr>`).join('');
+
+/* お問い合わせ（見本のため送信しない） */
+const form=document.getElementById('form'),msg=document.getElementById('msg');
+form.addEventListener('submit',e=>{e.preventDefault();
+ const name=form.elements['f-name'].value.trim(),mail=form.elements['f-mail'].value.trim();
+ if(!name||!/^\S+@\S+\.\S+$/.test(mail)){msg.textContent='お名前と、正しい形のメールアドレスを入力してください。';return}
+ msg.textContent='ありがとうございます。このページは見本のため、実際には送信されていません。';
+});
+}
+</script>
+</body>
+</html>
